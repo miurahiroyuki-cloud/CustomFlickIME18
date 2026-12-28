@@ -925,7 +925,8 @@ object KanaKanjiConverter {
     private fun promoteEntries(reading: String, vararg words: String) {
         if (reading.isEmpty()) return
         val list = baseDict.getOrPut(reading) { mutableListOf() }
-        for (w in words.asReversed()) {
+        for (i in words.lastIndex downTo 0) {
+            val w = words[i]
             if (w.isNotEmpty()) {
                 list.remove(w)
                 list.add(0, w)
